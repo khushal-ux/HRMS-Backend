@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My To-Do App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My To-Do List</h1>
+
+        <div class="task-form">
+
+            <input
+                type="text"
+                id="taskName"
+                placeholder="Enter task title"
+            >
+
+            <textarea
+                id="taskDescription"
+                placeholder="Enter task description"
+            ></textarea>
+
+            <button id="addTaskBtn">
+                Add Task
+            </button>
+
+        </div>
+
+        <h2>My Tasks</h2>
+
+        <div id="taskList">
+            <!-- Tasks will appear here -->
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
