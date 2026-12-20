@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "hrms",
+			"path": "../../.."
+		},
+		{
+			"name": "hrms-frontend",
+			"path": "../../../../hrms-frontend"
+		}
+	],
+	"settings": {}
+}

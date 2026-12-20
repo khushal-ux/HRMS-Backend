@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "HRMS Leave API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "leaveId",
+      "value": "00000000-0000-4000-8000-000000000000"
+    },
+    {
+      "key": "leaveType",
+      "value": "EL"
+    },
+    {
+      "key": "employeeId",
+      "value": "00000000-0000-4000-8000-000000000000"
+    },
+    {
+      "key": "leaveTypeId",
+      "value": "00000000-0000-4000-8000-000000000000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Employee",
+      "item": [
+        {
+          "name": "Apply leave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leave_type_id\": \"{{leaveTypeId}}\",\n  \"from_date\": \"2027-01-15\",\n  \"to_date\": \"2027-01-15\",\n  \"note\": \"Personal leave\"\n}"
+            },
+            "url": "{{baseUrl}}/leave/apply"
+          }
+        },
+        {
+          "name": "Leave types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/types"
+          }
+        },
+        {
+          "name": "My balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/balance"
+          }
+        },
+        {
+          "name": "Leave history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/history?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Leave stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/stats"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Requests",
+      "item": [
+        {
+          "name": "Cancel leave",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/{{leaveId}}/cancel"
+          }
+        },
+        {
+          "name": "Pending leave",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/pending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Team",
+      "item": [
+        {
+          "name": "Team leave requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/team?page=1&limit=20&employeeId={{employeeId}}&from=2027-01-01&to=2027-12-31&status=PENDING&type=EL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policy",
+      "item": [
+        {
+          "name": "Leave policy ledger",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/policy/{{leaveType}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Quarterly accrual",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/admin/accrue"
+          }
+        },
+        {
+          "name": "Year-end reset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/leave/admin/year-end"
+          }
+        }
+      ]
+    }
+  ]
+}

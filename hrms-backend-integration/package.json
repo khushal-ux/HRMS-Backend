@@ -1,0 +1,16 @@
+{
+  "name": "hrms-backend-prisma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prisma schema and CLI tooling for the HRMS PostgreSQL database",
+  "scripts": {
+    "prisma:validate": "prisma validate",
+    "prisma:format": "prisma format",
+    "prisma:studio": "prisma studio",
+    "prisma:pull": "prisma db pull",
+    "prisma:push": "prisma db push"
+  },
+  "devDependencies": {
+    "prisma": "^6.16.2"
+  }
+}

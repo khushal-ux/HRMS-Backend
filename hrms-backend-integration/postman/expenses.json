@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "HRMS Expenses",
+    "description": "Expense item, claim, advance, and reporting requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "expenseId", "value": "" },
+    { "key": "claimId", "value": "" },
+    { "key": "advanceId", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "employeeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Draft Items",
+      "item": [
+        { "name": "Create Expense", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"category_id\": \"{{categoryId}}\",\n  \"title\": \"Airport taxi\",\n  \"expense_date\": \"2026-12-17\",\n  \"currency\": \"INR\",\n  \"amount_original\": 850,\n  \"exchange_rate\": 1\n}" }, "url": "{{baseUrl}}/expenses" } },
+        { "name": "Update Draft Expense", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"category_id\": \"{{categoryId}}\",\n  \"title\": \"Airport taxi updated\",\n  \"expense_date\": \"2026-12-17\",\n  \"currency\": \"INR\",\n  \"amount_original\": 900,\n  \"exchange_rate\": 1\n}" }, "url": "{{baseUrl}}/expenses/{{expenseId}}" } },
+        { "name": "Delete Draft Expense", "request": { "method": "DELETE", "url": "{{baseUrl}}/expenses/{{expenseId}}" } },
+        { "name": "Upload Receipt Before Expense Creation", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "doc_category", "value": "TRAVEL", "type": "text" }, { "key": "file", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/expenses/receipts/upload" } }
+      ]
+    },
+    {
+      "name": "Claims",
+      "item": [
+        { "name": "Submit Claim", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"expense_ids\": [\"{{expenseId}}\"]\n}" }, "url": "{{baseUrl}}/expenses/claims" } },
+        { "name": "List My Claims", "request": { "method": "GET", "url": "{{baseUrl}}/expenses/claims?page=1&limit=20" } },
+        { "name": "Approve Claim (RM then Finance)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"action\": \"APPROVED\",\n  \"comment\": \"Receipts reviewed\"\n}" }, "url": "{{baseUrl}}/expenses/claims/{{claimId}}/approve" } },
+        { "name": "Pay Approved Claim", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"paymentDate\": \"2026-12-17\",\n  \"paymentReference\": \"UTR-123456\"\n}" }, "url": "{{baseUrl}}/expenses/claims/{{claimId}}/pay" } }
+      ]
+    },
+    {
+      "name": "Advances",
+      "item": [
+        { "name": "Request Advance", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"purpose\": \"Client travel\",\n  \"amount\": 15000,\n  \"currency\": \"INR\",\n  \"dateRequired\": \"2026-12-31\"\n}" }, "url": "{{baseUrl}}/expenses/advances" } },
+        { "name": "Approve Advance (RM then Finance)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"action\": \"APPROVED\"\n}" }, "url": "{{baseUrl}}/expenses/advances/{{advanceId}}/approve" } },
+        { "name": "Settle Advance With Claim", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"claimId\": \"{{claimId}}\"\n}" }, "url": "{{baseUrl}}/expenses/advances/{{advanceId}}/settle" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Expense Reports", "request": { "method": "GET", "url": "{{baseUrl}}/expenses/admin/reports?from=2026-01-01&to=2026-12-31&employeeId={{employeeId}}&categoryId={{categoryId}}&status=PAID" } }
+      ]
+    }
+  ]
+}
